@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMDA — Gerenciar Torrents</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#111] text-white min-h-screen p-4 md:p-8">
+
+<div class="max-w-7xl mx-auto">
+
+    <!-- HEADER -->
+    <header class="flex items-center justify-between mb-8">
+        <div>
+            <h1 class="text-2xl font-bold">Torrents</h1>
+            <p class="text-sm text-zinc-500">Gerenciamento e aprovação</p>
+        </div>
+
+        <button id="refreshBtn"
+            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20">
+            Atualizar
+        </button>
+    </header>
+
+    <!-- RESUMO -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+
+        <div class="bg-[#1b1b1b] border border-white/10 rounded-xl p-4">
+            <p class="text-xs text-zinc-500">Total</p>
+            <strong id="countTotal" class="text-2xl">0</strong>
+        </div>
+
+        <div class="bg-[#1b1b1b] border border-yellow-500/20 rounded-xl p-4">
+            <p class="text-xs text-yellow-400">Pendentes</p>
+            <strong id="countPending" class="text-2xl text-yellow-400">0</strong>
+        </div>
+
+        <div class="bg-[#1b1b1b] border border-green-500/20 rounded-xl p-4">
+            <p class="text-xs text-green-400">Aprovados</p>
+            <strong id="countApproved" class="text-2xl text-green-400">0</strong>
+        </div>
+
+        <div class="bg-[#1b1b1b] border border-red-500/20 rounded-xl p-4">
+            <p class="text-xs text-red-400">Rejeitados</p>
+            <strong id="countRejected" class="text-2xl text-red-400">0</strong>
+        </div>
+
+    </section>
+
+    <!-- FORMULÁRIO -->
+    <section class="bg-[#1b1b1b] border border-white/10 rounded-2xl p-6 mb-8">
+
+        <div class="flex justify-between items-center mb-5">
+            <h2 id="formTitle" class="font-bold text-lg">Novo torrent</h2>
+            <span id="connectionStatus" class="text-xs text-zinc-500">
+                Conectando...
+            </span>
+        </div>
+
+        <form id="torrentForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <input type="hidden" id="torrentId">
+
+            <div class="md:col-span-2">
+                <label class="block text-sm text-zinc-400 mb-2">Nome</label>
+                <input id="name" required
+                    placeholder="Nome do torrent"
+                    class="field">
+            </div>
+
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">Arquivo</label>
+                <input id="fileName" required
+                    placeholder="arquivo.torrent"
+                    class="field">
+            </div>
+
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">Categoria</label>
+                <input id="category"
+                    placeholder="Anime, Filme, Série..."
+                    class="field">
+            </div>
+
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">Grupo / Teams</label>
+                <input id="teams"
+                    placeholder="Grupo responsável"
+                    class="field">
+            </div>
+
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">Link externo</label>
+                <input id="externalLink"
+                    type="url"
+                    placeholder="https://..."
+                    class="field">
+            </div>
+
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">Uploader</label>
+                <input id="uploader"
+                    placeholder="Nome do uploader"
+                    class="field">
+            </div>
+
+            <div>
+                <label class="block text-sm text-zinc-400 mb-2">Tags</label>
+                <input id="tags"
+                    placeholder="1080p, BluRay, Legendado..."
+                    class="field">
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-sm text-zinc-400 mb-2">Descrição</label>
+                <textarea id="description" rows="3"
+                    placeholder="Descrição do torrent..."
+                    class="field"></textarea>
+            </div>
+
+            <!-- GOLD / RESTRITO -->
+            <div class="md:col-span-2 flex flex-wrap gap-6">
+
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="gold"
+                        class="w-4 h-4 accent-yellow-400">
+                    <span class="text-sm text-yellow-400 font-semibold">
+                        Gold Torrent
+                    </span>
+                    <img src="assets/images/free.gif" alt="Gold">
+                </label>
+
+                <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="restricted"
+                        class="w-4 h-4 accent-red-500">
+                    <span class="text-sm text-zinc-400">Restrito</span>
+                </label>
+
+            </div>
+
+            <div class="md:col-span-2 flex flex-wrap gap-3 mt-2">
+
+                <button type="submit" id="saveBtn"
+                    class="px-6 py-3 rounded-xl bg-[#5864be] font-semibold hover:opacity-90">
+                    Cadastrar como pendente
+                </button>
+
+                <button type="button" id="cancelBtn"
+                    class="hidden px-6 py-3 rounded-xl bg-white/10">
+                    Cancelar edição
+                </button>
+
+            </div>
+
+        </form>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="flex flex-wrap gap-2 mb-4">
+
+        <button data-filter="all" class="filter-btn active-filter">
+            Todos
+        </button>
+
+        <button data-filter="pending" class="filter-btn">
+            Pendentes
+        </button>
+
+        <button data-filter="approved" class="filter-btn">
+            Aprovados
+        </button>
+
+        <button data-filter="rejected" class="filter-btn">
+            Rejeitados
+        </button>
+
+    </section>
+
+    <!-- LISTAGEM -->
+    <section class="bg-[#1b1b1b] border border-white/10 rounded-2xl overflow-hidden">
+
+        <div class="p-5 border-b border-white/10 flex justify-between">
+            <h2 class="font-bold">Registros cadastrados</h2>
+            <span id="total" class="text-sm text-zinc-400">0 torrents</span>
+        </div>
+
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-sm text-left">
+
+                <thead class="bg-[#252525] text-zinc-400">
+                    <tr>
+                        <th class="px-5 py-4">Nome</th>
+                        <th class="px-5 py-4">Arquivo</th>
+                        <th class="px-5 py-4">Categoria</th>
+                        <th class="px-5 py-4">Uploader</th>
+                        <th class="px-5 py-4">Tipo</th>
+                        <th class="px-5 py-4">Status</th>
+                        <th class="px-5 py-4">Criado em</th>
+                        <th class="px-5 py-4 text-right">Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody id="torrentList">
+                    <tr>
+                        <td colspan="8" class="text-center py-10 text-zinc-500">
+                            Carregando...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+    </section>
+
+    <p id="message" class="mt-5 text-sm text-zinc-400"></p>
+
+</div>
+
+<style>
+.field {
+    width: 100%;
+    background: #111;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    outline: none;
+    color: white;
+}
+.field:focus {
+    border-color: #5864be;
+}
+.filter-btn {
+    padding: 9px 15px;
+    border-radius: 10px;
+    background: #1b1b1b;
+    color: #a1a1aa;
+    font-size: 13px;
+}
+.active-filter {
+    background: #5864be;
+    color: white;
+}
+.action-btn {
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+</style>
+
+<script type="module">
+
+import {
+    initializeApp,
+    getApps,
+    getApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    doc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// =====================================
+// FIREBASE
+// =====================================
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCUdvLKNzNyqmhRuPGl3OW16QDK4G8j2-A",
+    authDomain: "engineomda.firebaseapp.com",
+    projectId: "engineomda",
+    storageBucket: "engineomda.firebasestorage.app",
+    messagingSenderId: "151196305319",
+    appId: "1:151196305319:web:f146670c5edc4cd0339882"
+};
+
+const app = getApps().length
+    ? getApp()
+    : initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const torrentsRef = collection(db, "torrents");
+
+// =====================================
+// ELEMENTOS
+// =====================================
+
+const form = document.getElementById("torrentForm");
+
+const idInput = document.getElementById("torrentId");
+const nameInput = document.getElementById("name");
+const fileInput = document.getElementById("fileName");
+const categoryInput = document.getElementById("category");
+const teamsInput = document.getElementById("teams");
+const externalLinkInput = document.getElementById("externalLink");
+const uploaderInput = document.getElementById("uploader");
+const tagsInput = document.getElementById("tags");
+const descriptionInput = document.getElementById("description");
+
+const goldInput = document.getElementById("gold");
+const restrictedInput = document.getElementById("restricted");
+
+const list = document.getElementById("torrentList");
+const total = document.getElementById("total");
+const status = document.getElementById("connectionStatus");
+const message = document.getElementById("message");
+
+const saveBtn = document.getElementById("saveBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+const refreshBtn = document.getElementById("refreshBtn");
+const formTitle = document.getElementById("formTitle");
+
+const countTotal = document.getElementById("countTotal");
+const countPending = document.getElementById("countPending");
+const countApproved = document.getElementById("countApproved");
+const countRejected = document.getElementById("countRejected");
+
+let usuario = null;
+let registros = [];
+let filtroAtual = "all";
+
+// =====================================
+// AUXILIARES
+// =====================================
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function isGold(item) {
+    return item.gold === true ||
+           item.gold === "true" ||
+           item.gold === "on";
+}
+
+function formatarData(timestamp) {
+    if (!timestamp?.toDate) return "—";
+    return timestamp.toDate().toLocaleString("pt-BR");
+}
+
+function obterStatus(item) {
+    return item.status || "legacy";
+}
+
+function nomeStatus(value) {
+    const nomes = {
+        pending: "Pendente",
+        approved: "Aprovado",
+        rejected: "Rejeitado",
+        legacy: "Sem status"
+    };
+
+    return nomes[value] || "Desconhecido";
+}
+
+function classeStatus(value) {
+    const classes = {
+        pending: "bg-yellow-500/10 text-yellow-400",
+        approved: "bg-green-500/10 text-green-400",
+        rejected: "bg-red-500/10 text-red-400",
+        legacy: "bg-zinc-500/10 text-zinc-400"
+    };
+
+    return classes[value] || classes.legacy;
+}
+
+function avisar(texto) {
+    message.textContent = texto;
+}
+
+// =====================================
+// AUTENTICAÇÃO
+// =====================================
+
+onAuthStateChanged(auth, async user => {
+
+    usuario = user;
+
+    if (!user) {
+
+        status.textContent = "Não autenticado";
+
+        list.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center py-10 text-red-400">
+                    Faça login para acessar os torrents.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    status.textContent = "Conectado";
+
+    if (!uploaderInput.value) {
+        uploaderInput.value = user.displayName || user.email || "";
+    }
+
+    await carregar();
+});
+
+// =====================================
+// READ
+// =====================================
+
+async function carregar() {
+
+    if (!usuario) return;
+
+    list.innerHTML = `
+        <tr>
+            <td colspan="8" class="text-center py-10 text-zinc-500">
+                Carregando registros...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const snapshot = await getDocs(torrentsRef);
+
+        registros = snapshot.docs.map(item => ({
+            id: item.id,
+            ...item.data()
+        }));
+
+        registros.sort((a, b) => {
+
+            const dataA = a.createdAt?.toMillis?.()
+                || a.criadoEm?.toMillis?.()
+                || 0;
+
+            const dataB = b.createdAt?.toMillis?.()
+                || b.criadoEm?.toMillis?.()
+                || 0;
+
+            return dataB - dataA;
+        });
+
+        atualizarResumo();
+        renderizar();
+
+        avisar("");
+
+    } catch (error) {
+
+        console.error("Erro ao carregar:", error);
+
+        list.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center py-10 text-red-400">
+                    Erro ao consultar Firestore.
+                </td>
+            </tr>
+        `;
+
+        avisar(error.message);
+    }
+}
+
+// =====================================
+// RESUMO
+// =====================================
+
+function atualizarResumo() {
+
+    countTotal.textContent = registros.length;
+
+    countPending.textContent = registros.filter(
+        item => obterStatus(item) === "pending"
+    ).length;
+
+    countApproved.textContent = registros.filter(
+        item => obterStatus(item) === "approved"
+    ).length;
+
+    countRejected.textContent = registros.filter(
+        item => obterStatus(item) === "rejected"
+    ).length;
+}
+
+// =====================================
+// RENDER
+// =====================================
+
+function renderizar() {
+
+    const filtrados = filtroAtual === "all"
+        ? registros
+        : registros.filter(item => obterStatus(item) === filtroAtual);
+
+    total.textContent = `${filtrados.length} torrents`;
+
+    if (!filtrados.length) {
+
+        list.innerHTML = `
+            <tr>
+                <td colspan="8" class="text-center py-10 text-zinc-500">
+                    Nenhum registro encontrado.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    list.innerHTML = filtrados.map(item => {
+
+        const nome = item.name || item.nome || "—";
+        const arquivo = item.fileName || item.arquivo || "—";
+        const categoria = item.category || item.tipo || "—";
+        const uploader = item.uploader || item.uploaderName || "—";
+        const data = item.createdAt || item.criadoEm;
+        const statusAtual = obterStatus(item);
+
+        return `
+            <tr class="border-b border-white/5 hover:bg-white/5">
+
+                <td class="px-5 py-4 font-semibold">
+                    <div class="flex items-center gap-2">
+
+                        ${isGold(item) ? `
+                            <img
+                                src="assets/images/free.gif"
+                                alt=""
+                                title="Gold Torrent"
+                                class="inline-block shrink-0"
+                            >
+                        ` : ""}
+
+                        <span>${escapeHTML(nome)}</span>
+                    </div>
+                </td>
+
+                <td class="px-5 py-4 text-zinc-400">
+                    ${escapeHTML(arquivo)}
+                </td>
+
+                <td class="px-5 py-4 text-zinc-400">
+                    ${escapeHTML(categoria)}
+                </td>
+
+                <td class="px-5 py-4 text-zinc-400">
+                    ${escapeHTML(uploader)}
+                </td>
+
+                <td class="px-5 py-4">
+                    ${isGold(item)
+                        ? '<span class="text-yellow-400 font-semibold">Gold</span>'
+                        : '<span class="text-zinc-500">Normal</span>'
+                    }
+
+                    ${item.restricted === true
+                        ? '<span class="ml-1 text-red-400">Restrito</span>'
+                        : ''
+                    }
+                </td>
+
+                <td class="px-5 py-4">
+                    <span class="px-2 py-1 rounded-lg text-xs ${classeStatus(statusAtual)}">
+                        ${nomeStatus(statusAtual)}
+                    </span>
+                </td>
+
+                <td class="px-5 py-4 text-zinc-500 whitespace-nowrap">
+                    ${formatarData(data)}
+                </td>
+
+                <td class="px-5 py-4">
+                    <div class="flex justify-end flex-wrap gap-2">
+
+                        ${statusAtual === "pending" ? `
+                            <button
+                                data-approve="${escapeHTML(item.id)}"
+                                class="action-btn bg-green-500/10 text-green-400">
+                                Aprovar
+                            </button>
+
+                            <button
+                                data-reject="${escapeHTML(item.id)}"
+                                class="action-btn bg-red-500/10 text-red-400">
+                                Rejeitar
+                            </button>
+                        ` : ""}
+
+                        ${statusAtual === "rejected" ? `
+                            <button
+                                data-approve="${escapeHTML(item.id)}"
+                                class="action-btn bg-green-500/10 text-green-400">
+                                Aprovar
+                            </button>
+                        ` : ""}
+
+                        ${statusAtual === "approved" ? `
+                            <button
+                                data-pending="${escapeHTML(item.id)}"
+                                class="action-btn bg-yellow-500/10 text-yellow-400">
+                                Reabrir
+                            </button>
+                        ` : ""}
+
+                        ${statusAtual === "legacy" ? `
+                            <button
+                                data-pending="${escapeHTML(item.id)}"
+                                class="action-btn bg-yellow-500/10 text-yellow-400">
+                                Marcar pendente
+                            </button>
+                        ` : ""}
+
+                        <button
+                            data-edit="${escapeHTML(item.id)}"
+                            class="action-btn bg-[#5864be]/20 text-[#93a0ff]">
+                            Editar
+                        </button>
+
+                        <button
+                            data-delete="${escapeHTML(item.id)}"
+                            class="action-btn bg-red-500/10 text-red-400">
+                            Excluir
+                        </button>
+
+                    </div>
+                </td>
+
+            </tr>
+        `;
+    }).join("");
+}
+
+// =====================================
+// CREATE / UPDATE
+// =====================================
+
+form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!usuario) {
+        avisar("Faça login primeiro.");
+        return;
+    }
+
+    const id = idInput.value;
+
+    const nome = nameInput.value.trim();
+    const arquivo = fileInput.value.trim();
+
+    if (!nome || !arquivo) {
+        avisar("Preencha o nome e o arquivo.");
+        return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Salvando...";
+
+    try {
+
+        const dados = {
+            name: nome,
+            fileName: arquivo,
+
+            category: categoryInput.value.trim(),
+            teams: teamsInput.value.trim(),
+            externalLink: externalLinkInput.value.trim(),
+
+            tags: tagsInput.value
+                .split(",")
+                .map(tag => tag.trim())
+                .filter(Boolean),
+
+            description: descriptionInput.value.trim(),
+
+            gold: goldInput.checked,
+            restricted: restrictedInput.checked,
+
+            uploader: uploaderInput.value.trim() ||
+                usuario.displayName ||
+                usuario.email ||
+                "Uploader"
+        };
+
+        if (id) {
+
+            // Atualiza apenas os dados editáveis.
+            // O status de aprovação é preservado.
+
+            await updateDoc(doc(db, "torrents", id), {
+                ...dados,
+                updatedAt: serverTimestamp()
+            });
+
+            avisar("Torrent atualizado com sucesso!");
+
+        } else {
+
+            // Todo novo registro começa pendente.
+
+            await addDoc(torrentsRef, {
+                ...dados,
+
+                status: "pending",
+
+                downloads: 0,
+                seeders: 0,
+                leechers: 0,
+                completed: 0,
+
+                createdAt: serverTimestamp(),
+                criadoEm: serverTimestamp()
+            });
+
+            avisar("Torrent cadastrado e enviado para aprovação!");
+        }
+
+        limparFormulario();
+        await carregar();
+
+    } catch (error) {
+
+        console.error("Erro ao salvar:", error);
+        avisar("Erro: " + error.message);
+
+    } finally {
+
+        saveBtn.disabled = false;
+        saveBtn.textContent = idInput.value
+            ? "Atualizar torrent"
+            : "Cadastrar como pendente";
+    }
+
+});
+
+// =====================================
+// APROVAR / REJEITAR / REABRIR
+// =====================================
+
+async function atualizarAprovacao(id, novoStatus, motivo = "") {
+
+    if (!usuario) {
+        avisar("Faça login primeiro.");
+        return;
+    }
+
+    const item = registros.find(torrent => torrent.id === id);
+
+    if (!item) return;
+
+    const nomeAdmin = usuario.displayName || usuario.email || "Admin";
+
+    const dados = {
+        status: novoStatus,
+        updatedAt: serverTimestamp()
+    };
+
+    if (novoStatus === "approved") {
+
+        dados.approvedAt = serverTimestamp();
+        dados.approvedBy = nomeAdmin;
+
+        // Limpa dados de rejeição anterior, se houver.
+        dados.rejectedAt = null;
+        dados.rejectedBy = null;
+        dados.rejectionReason = null;
+    }
+
+    if (novoStatus === "rejected") {
+
+        dados.rejectedAt = serverTimestamp();
+        dados.rejectedBy = nomeAdmin;
+        dados.rejectionReason = motivo;
+    }
+
+    if (novoStatus === "pending") {
+
+        dados.approvedAt = null;
+        dados.approvedBy = null;
+        dados.rejectedAt = null;
+        dados.rejectedBy = null;
+        dados.rejectionReason = null;
+    }
+
+    try {
+
+        await updateDoc(doc(db, "torrents", id), dados);
+
+        const mensagens = {
+            approved: "Torrent aprovado com sucesso!",
+            rejected: "Torrent rejeitado.",
+            pending: "Torrent voltou para pendente."
+        };
+
+        avisar(mensagens[novoStatus]);
+
+        await carregar();
+
+    } catch (error) {
+
+        console.error("Erro na aprovação:", error);
+        avisar("Erro ao atualizar aprovação: " + error.message);
+    }
+}
+
+// =====================================
+// AÇÕES DA LISTAGEM
+// =====================================
+
+list.addEventListener("click", async event => {
+
+    const approveButton = event.target.closest("[data-approve]");
+    const rejectButton = event.target.closest("[data-reject]");
+    const pendingButton = event.target.closest("[data-pending]");
+    const editButton = event.target.closest("[data-edit]");
+    const deleteButton = event.target.closest("[data-delete]");
+
+    if (approveButton) {
+
+        const confirmar = confirm(
+            "Deseja aprovar este torrent?"
+        );
+
+        if (confirmar) {
+            await atualizarAprovacao(
+                approveButton.dataset.approve,
+                "approved"
+            );
+        }
+
+        return;
+    }
+
+    if (rejectButton) {
+
+        const motivo = prompt(
+            "Informe o motivo da rejeição:"
+        );
+
+        if (motivo === null) return;
+
+        await atualizarAprovacao(
+            rejectButton.dataset.reject,
+            "rejected",
+            motivo.trim()
+        );
+
+        return;
+    }
+
+    if (pendingButton) {
+
+        const confirmar = confirm(
+            "Deseja devolver este torrent para pendente?"
+        );
+
+        if (confirmar) {
+            await atualizarAprovacao(
+                pendingButton.dataset.pending,
+                "pending"
+            );
+        }
+
+        return;
+    }
+
+    if (editButton) {
+
+        const item = registros.find(
+            torrent => torrent.id === editButton.dataset.edit
+        );
+
+        if (!item) return;
+
+        idInput.value = item.id;
+
+        nameInput.value = item.name || item.nome || "";
+        fileInput.value = item.fileName || item.arquivo || "";
+        categoryInput.value = item.category || item.tipo || "";
+        teamsInput.value = item.teams || item.grupo || "";
+        externalLinkInput.value = item.externalLink || "";
+        uploaderInput.value = item.uploader || item.uploaderName || "";
+
+        tagsInput.value = Array.isArray(item.tags)
+            ? item.tags.join(", ")
+            : (item.tags || "");
+
+        descriptionInput.value = item.description || "";
+
+        goldInput.checked = isGold(item);
+        restrictedInput.checked = item.restricted === true;
+
+        formTitle.textContent = "Editar torrent";
+        saveBtn.textContent = "Atualizar torrent";
+
+        cancelBtn.classList.remove("hidden");
+
+        form.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        return;
+    }
+
+    if (deleteButton) {
+
+        const id = deleteButton.dataset.delete;
+
+        const confirmar = confirm(
+            "Deseja realmente excluir este torrent?"
+        );
+
+        if (!confirmar) return;
+
+        try {
+
+            await deleteDoc(doc(db, "torrents", id));
+
+            if (idInput.value === id) {
+                limparFormulario();
+            }
+
+            await carregar();
+
+            avisar("Torrent excluído com sucesso!");
+
+        } catch (error) {
+
+            console.error("Erro ao excluir:", error);
+            avisar("Erro ao excluir: " + error.message);
+        }
+    }
+
+});
+
+// =====================================
+// FILTROS
+// =====================================
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filtroAtual = button.dataset.filter;
+
+        document.querySelectorAll("[data-filter]").forEach(item => {
+            item.classList.toggle(
+                "active-filter",
+                item === button
+            );
+        });
+
+        renderizar();
+    });
+
+});
+
+// =====================================
+// CANCELAR EDIÇÃO
+// =====================================
+
+cancelBtn.addEventListener("click", limparFormulario);
+
+function limparFormulario() {
+
+    form.reset();
+
+    idInput.value = "";
+
+    formTitle.textContent = "Novo torrent";
+    saveBtn.textContent = "Cadastrar como pendente";
+
+    cancelBtn.classList.add("hidden");
+
+    uploaderInput.value =
+        usuario?.displayName ||
+        usuario?.email ||
+        "";
+}
+
+// =====================================
+// ATUALIZAR
+// =====================================
+
+refreshBtn.addEventListener("click", carregar);
+
+</script>
+
+</body>
+</html>

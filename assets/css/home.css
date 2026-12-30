@@ -1,0 +1,114 @@
+ *{
+    border-color: #333!important;
+ }
+
+#box-sidebar {
+    transition: width 300ms ease, transform 300ms ease;
+}
+
+#box-sidebar.collapsed {
+    width: 4rem;
+}
+
+
+
+#box-sidebar.collapsed [data-sidebar-label] {
+    display: none;
+}
+
+#box-sidebar:not(.collapsed) {
+    width: 16rem;
+}
+
+input {
+    min-height: 60px !important;
+}
+footer#contact,.hero{
+   display: none!important;
+}
+#content:has(#omdaDesktopHero) > *:not(.omda-mobile-hero):not(.page) {
+    width: 100%;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+.page {
+  
+    max-width: none!important;
+   
+}
+#omdaDesktopHero .hero-content {
+    /* position: relative; */
+    /* z-index: 4; */
+    /* display: flex; */
+    /* width: 100%; */
+    /* max-width: 1500px; */
+    height: 100%;
+    margin: inherit!important;
+    padding: 0!important;
+    align-items: inherit!important;
+}
+
+#header {
+    position: relative;
+    z-index: 999;
+}
+.mountain
+ {
+    background:url(../images/w.png) no-repeat center center !important;
+    position: relative;
+}
+.about-image {
+    background: #b9c8d5 url(../images/p-boruto.png) center / cover no-repeat !important;
+    position: relative;
+    min-width: 0;
+}
+.hero-copy {
+    position: absolute;
+    z-index: 4;
+    left: 8.7%!important;
+    /* top: 78px; */
+    width: 32%;
+}
+.feature-copy h2{
+    text-transform: uppercase;
+}
+.about-copy {
+    padding: 0px !important;
+    border-right: 1px solid rgba(179, 81, 81, 0.08);
+}
+.personamy{
+    width: 100%!important;
+    z-index: inherit;
+    height: 500px!important;
+    background: #b9c8d5 url(../images/p.png) center / cover no-repeat !important;
+
+/* display: none !important; */
+}
+.ologo{
+    max-width: 260px!important;
+   min-width: 260px!important;
+    z-index: inherit;
+}
+@media (max-width: 999px) {
+    #content:has(#omdaDesktopHero)>*:not(.omda-mobile-hero):not(#omdaDesktopHero) {
+        padding:0!important;
+    }
+        .about-copy {
+        padding: 9px!important;
+      
+    }
+}
+@media (min-width: 1000px) {
+    .about,.solutions,.feature {
+        min-height: 476px!important;
+    }
+    #header {
+    position: absolute;
+    z-index: 999;
+    width: 100%;
+    border: 0;
+}
+}
+

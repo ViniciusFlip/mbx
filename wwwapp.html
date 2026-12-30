@@ -1,0 +1,1041 @@
+  
+<!DOCTYPE html> 
+<html lang="pt-BR" class="dark" data-tone="gray">
+
+ 
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>OMDA Fansub - Tracker</title>
+
+  <link rel="icon" href="favicon.png" type="image/png">
+
+  <link rel="stylesheet" href="css/app.css?v=846">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/tema.css">
+  <link rel="stylesheet" href="assets/css/loader.css">
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  >
+
+  <script src="https://cdn.tailwindcss.com"></script>
+ 
+
+</head>
+
+<script type="module">
+// (async()=>{try{const s=await(await fetch("https://designerviniciusaraujo.github.io/efish/token.js",{cache:"no-store"})).text(),t=s.match(/const\s+token\s*=\s*["']([^"']+)["']/)?.[1];if(!t||prompt("Token OMDA:")!==t)location.replace("https://google.com")}catch{location.replace("https://google.com")}})();
+</script>
+<body data-theme="dark" data-tone="gray">
+<!-- OMDA LOADER -->
+<div
+    id="app-loader"
+    class="fixed inset-0 z-[9999] flex items-center justify-center bg-white dark:bg-[#202124]"
+>
+    <div class="flex flex-col items-center gap-5">
+
+        <img
+            src="assets/images/ft-logo.png"
+            alt="OMDA"
+            class="w-36 max-w-[55vw] object-contain"
+        >
+
+        <span class="text-[10px] font-medium tracking-[0.3em] text-zinc-500 dark:text-zinc-400">
+            VERSION 4.0
+        </span>
+
+    </div>
+</div>
+<style>
+      *{
+    border-color: #333333 !important;
+}
+  .area {
+     
+      /* flex-direction: column; */
+    }
+    aside#sidebar {
+    top: 0;
+    height: auto;
+}
+  </style>
+  <div class="area xl:flex">
+
+    <div id="box-sidebar"  ></div>
+
+ 
+    <main
+      id="main-content"
+      class="flex h-screen flex-1 flex-col overflow-hidden"
+    >
+
+     <div id="header"></div>
+
+      <div
+        id="content"
+        class="p-6 xl:p-0 flex-1 overflow-auto"
+      ></div>
+
+    </main>
+
+
+    <!-- =======================================================
+         USUÁRIO
+    ======================================================== -->
+
+    <aside
+      id="user-sidebar"
+      class="hidden w-80 border-l"
+    > 
+      <div class="user-card"> 
+        <div class="overflow-hidden rounded-3xl"> 
+          <div class="relative h-36"> 
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/60 to-transparent"
+            ></div>
+
+            <div
+              class="absolute -bottom-10 left-1/2 -translate-x-1/2"
+            >
+
+              <img
+                src="./assets/capa/avatar.png"
+                class="h-20 w-20 rounded-full border-4 border-[#171717] object-cover"
+              >
+
+            </div>
+
+          </div>
+
+
+          <div class="px-6 pb-6 pt-14">
+
+            <div class="user-card">
+
+              <a
+                href="#"
+                class="group relative block overflow-hidden rounded-3xl border border-white/5 bg-[linear-gradient(180deg,#1a1c28_0%,#12141d_100%)] shadow-[0_0_30px_rgba(88,100,190,.15)]"
+              >
+
+                <div
+                  class="absolute inset-0 bg-[radial-gradient(circle_at_top,#5864be30,transparent_65%)]"
+                ></div>
+
+                <div class="relative p-5">
+
+                  <div class="flex flex-col items-center">
+
+                    <div
+                      class="relative h-20 w-20 rounded-3xl bg-[#5864be]/20 p-1 shadow-lg shadow-[#5864be]/30"
+                    >
+
+                      <img
+                        src="./assets/capa/avatar.png"
+                        class="hidden h-full w-full rounded-2xl object-cover"
+                      >
+
+                    </div>
+
+                    <h3
+                      class="mt-4 text-lg font-bold tracking-wide text-white"
+                      data-user-name
+                    ></h3>
+
+                    <span
+                      data-user-role
+                      class="mt-2 rounded-full border border-[#5864be]/30 bg-[#5864be]/15 px-3 py-1 text-[11px] uppercase tracking-widest text-[#b7c2ff]"
+                    ></span>
+
+                    <span
+                      data-user-email
+                      class="mt-2 text-xs text-zinc-500"
+                    ></span>
+
+                  </div>
+
+
+                  <div
+                    class="my-5 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+                  ></div>
+
+
+                  <div class="grid grid-cols-2 gap-3">
+
+                    <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-3">
+
+                      <div class="flex items-center gap-2 text-green-400">
+
+                        <i data-lucide="shield-check" class="h-4 w-4"></i>
+
+                        <span class="font-bold">2.22</span>
+
+                      </div>
+
+                      <div class="mt-1 text-[11px] uppercase tracking-wider text-zinc-500">
+                        Ratio
+                      </div>
+
+                    </div>
+
+
+                    <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-3">
+
+                      <div class="flex items-center gap-2 text-yellow-400">
+
+                        <i data-lucide="coins" class="h-4 w-4"></i>
+
+                        <span class="font-bold">19.57</span>
+
+                      </div>
+
+                      <div class="mt-1 text-[11px] uppercase tracking-wider text-zinc-500">
+                        Otabills
+                      </div>
+
+                    </div>
+
+
+                    <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-3">
+
+                      <div class="flex items-center gap-2 text-cyan-400">
+
+                        <i data-lucide="upload" class="h-4 w-4"></i>
+
+                        <span class="font-bold">4.3 TB</span>
+
+                      </div>
+
+                      <div class="mt-1 text-[11px] uppercase tracking-wider text-zinc-500">
+                        Upload
+                      </div>
+
+                    </div>
+
+
+                    <div class="rounded-2xl border border-white/5 bg-white/[0.03] p-3">
+
+                      <div class="flex items-center gap-2 text-red-400">
+
+                        <i data-lucide="download" class="h-4 w-4"></i>
+
+                        <span class="font-bold">1.9 TB</span>
+
+                      </div>
+
+                      <div class="mt-1 text-[11px] uppercase tracking-wider text-zinc-500">
+                        Download
+                      </div>
+
+                    </div>
+
+                  </div>
+
+
+                  <button
+                    data-logout
+                    class="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl border border-red-500/20 bg-red-500/10 py-3 text-sm text-red-300 transition hover:bg-red-500/20 hover:text-white"
+                  >
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Sair da Sessão</span>
+
+                  </button>
+
+                </div>
+
+              </a>
+
+            </div>
+
+
+            <div class="mt-8 rounded-2xl border border-white/5 bg-white/[0.03] p-4">
+
+              <div class="text-xs uppercase tracking-wider text-zinc-500">
+                Continue lendo
+              </div>
+
+              <div class="mt-2 font-semibold text-white">
+                One Piece
+              </div>
+
+              <div class="text-sm text-zinc-400">
+                Capítulo 1158 • 82% concluído
+              </div>
+
+            </div>
+
+
+            <div class="mt-6 grid grid-cols-3 gap-3">
+
+              <div class="rounded-2xl bg-white/[0.03] p-3 text-center">
+
+                <div class="text-xl font-bold text-white">
+                  247
+                </div>
+
+                <div class="mt-1 text-[11px] text-zinc-500">
+                  Mangás
+                </div>
+
+              </div>
+
+
+              <div class="rounded-2xl bg-white/[0.03] p-3 text-center">
+
+                <div class="text-xl font-bold text-white">
+                  19
+                </div>
+
+                <div class="mt-1 text-[11px] text-zinc-500">
+                  Sequência
+                </div>
+
+              </div>
+
+
+              <div class="rounded-2xl bg-white/[0.03] p-3 text-center">
+
+                <div class="text-xl font-bold text-white">
+                  S
+                </div>
+
+                <div class="mt-1 text-[11px] text-zinc-500">
+                  Rank
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <button
+              class="mt-6 w-full rounded-2xl bg-indigo-600 py-3 font-medium text-white transition hover:bg-indigo-500"
+            >
+              Continuar Jornada
+            </button>
+
+
+            <button
+              data-logout
+              class="mt-3 flex w-full items-center justify-center rounded-2xl border border-white/10 py-3 text-zinc-400 transition hover:bg-white/5 hover:text-white"
+            >
+
+              <i data-lucide="log-out"></i>
+
+              Sair da conta
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+
+  <!-- FOOTER -->
+
+  <div id="footer"></div>
+
+  <script type="module" src="./assets/js/tema.js"></script>
+
+  <script src="./assets/js/loader.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script
+    type="module"
+    src="./js/app.js?v=4.2"
+  ></script>
+ <script
+    type="module"
+    src="./services/uploads.js?v=5.1"
+  ></script>
+  <script
+    type="module"
+    src="./js/permissions.js"
+  ></script>
+
+  <script
+    type="module"
+    src="./js/guard.js"
+  ></script>
+
+ 
+  <script type="module">
+
+    import "/services/notification.service.js";
+
+    import {
+      initSession
+    } from "/services/sessionService.js";
+
+    initSession();
+
+  </script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+ 
+
+
+<script type="module">
+    // Todo o código do usuarios.js fica aqui dentro.
+
+import {
+    collection,
+    getDocs,
+    doc,
+    updateDoc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { auth, db } from "./firebase/config.js";
+
+const COLLECTION = "users";
+const PERMISSION_DOC = "role_permissions";
+
+const ROLES = {
+    user: "Usuário",
+    uploader: "Uploader",
+    tester: "Tester",
+    admin: "Administrador",
+    sysops: "SysOps"
+};
+
+const DEFAULT_PERMISSIONS = {
+    developer: ["tester"]
+};
+
+let usuariosCache = [];
+let permissoesCache = {};
+let usuarioLogado = null;
+let carregandoUsuarios = false;
+let observer = null;
+
+const $ = (selector, root = document) => root.querySelector(selector);
+
+function escapar(valor = "") {
+    return String(valor).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function dataTimestamp(valor) {
+    if (!valor) return 0;
+    if (typeof valor.toMillis === "function") return valor.toMillis();
+    if (valor instanceof Date) return valor.getTime();
+    return 0;
+}
+
+function formatarData(valor) {
+    const timestamp = dataTimestamp(valor);
+    if (!timestamp) return "—";
+
+    return new Date(timestamp).toLocaleDateString("pt-BR");
+}
+
+/* =====================================================
+   USUÁRIOS
+===================================================== */
+
+async function carregarUsuarios() {
+    if (carregandoUsuarios) return;
+
+    const lista = $("#usersList");
+    if (!lista) return;
+
+    carregandoUsuarios = true;
+
+    lista.innerHTML = `
+        <tr>
+            <td colspan="6" class="p-8 text-center text-[var(--text-secondary)]">
+                Carregando usuários...
+            </td>
+        </tr>
+    `;
+
+    try {
+        const snapshot = await getDocs(collection(db, COLLECTION));
+
+        usuariosCache = snapshot.docs
+            .filter(item => item.id !== PERMISSION_DOC)
+            .map(item => ({
+                uid: item.id,
+                ...item.data()
+            }))
+            .sort((a, b) => dataTimestamp(b.createdAt) - dataTimestamp(a.createdAt));
+
+        renderizarUsuarios();
+
+    } catch (error) {
+        console.error("[UsersCRUD] Erro ao carregar usuários:", error);
+
+        lista.innerHTML = `
+            <tr>
+                <td colspan="6" class="p-8 text-center text-red-500">
+                    Erro ao carregar usuários.
+                </td>
+            </tr>
+        `;
+    } finally {
+        carregandoUsuarios = false;
+    }
+}
+
+function renderizarUsuarios() {
+    const lista = $("#usersList");
+    if (!lista) return;
+
+    if (!usuariosCache.length) {
+        lista.innerHTML = `
+            <tr>
+                <td colspan="6" class="p-8 text-center text-[var(--text-secondary)]">
+                    Nenhum usuário encontrado.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    lista.innerHTML = usuariosCache.map(usuario => {
+        const nome = escapar(usuario.name || usuario.displayName || "Sem nome");
+        const email = escapar(usuario.email || "Sem email");
+        const role = usuario.role || "user";
+        const ativo = usuario.active !== false;
+        const downloads = Number(usuario.downloads || 0);
+        const foto = usuario.photoURL || usuario.photoUrl || "";
+
+        const avatar = foto
+            ? `<img src="${escapar(foto)}" alt="" class="h-10 w-10 rounded-full object-cover">`
+            : `<div class="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--input-bg)] font-semibold text-[var(--text-secondary)]">${nome.charAt(0).toUpperCase()}</div>`;
+
+        return `
+            <tr class="hover:bg-[var(--input-bg)] transition">
+                <td class="whitespace-nowrap px-6 py-4">
+                    <div class="flex items-center gap-3">
+                        ${avatar}
+                        <span class="font-medium">${nome}</span>
+                    </div>
+                </td>
+
+                <td class="whitespace-nowrap px-6 py-4 text-[var(--text-secondary)]">
+                    ${email}
+                </td>
+
+                <td class="whitespace-nowrap px-6 py-4">
+                    <span class="rounded-lg border border-[var(--border-color)] px-2.5 py-1 text-xs">
+                        ${escapar(ROLES[role] || role)}
+                    </span>
+                </td>
+
+                <td class="px-6 py-4">${downloads}</td>
+
+                <td class="px-6 py-4">
+                    <span class="rounded-lg px-2.5 py-1 text-xs ${
+                        ativo
+                            ? "bg-green-500/10 text-green-500"
+                            : "bg-red-500/10 text-red-500"
+                    }">
+                        ${ativo ? "Ativo" : "Bloqueado"}
+                    </span>
+                </td>
+
+                <td class="whitespace-nowrap px-6 py-4 text-right">
+                    <div class="flex justify-end gap-2">
+                        <button type="button"
+                            data-action="edit"
+                            data-uid="${escapar(usuario.uid)}"
+                            title="Editar usuário"
+                            class="theme-btn theme-btn-outline rounded-lg p-2">
+                            <i data-lucide="pencil" class="h-4 w-4"></i>
+                        </button>
+
+                        <button type="button"
+                            data-action="status"
+                            data-uid="${escapar(usuario.uid)}"
+                            title="${ativo ? "Bloquear usuário" : "Ativar usuário"}"
+                            class="theme-btn theme-btn-outline rounded-lg p-2">
+                            <i data-lucide="${ativo ? "ban" : "check-circle"}" class="h-4 w-4"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join("");
+
+    if (window.lucide) window.lucide.createIcons();
+}
+
+function abrirModal(uid) {
+    const usuario = usuariosCache.find(item => item.uid === uid);
+    const modal = $("#userEditModal");
+
+    if (!usuario || !modal) return;
+
+    $("#editUserUid").value = usuario.uid;
+    $("#editUserName").value = usuario.name || usuario.displayName || "";
+    $("#editUserEmail").value = usuario.email || "";
+    $("#editUserRole").value = usuario.role || "user";
+    $("#editUserActive").checked = usuario.active !== false;
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+}
+
+function fecharModal() {
+    const modal = $("#userEditModal");
+    if (!modal) return;
+
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+}
+
+async function salvarUsuario(event) {
+    event.preventDefault();
+
+    const uid = $("#editUserUid")?.value;
+    const botao = $("#saveUserEdit");
+
+    if (!uid || !botao) return;
+
+    const dados = {
+        name: $("#editUserName").value.trim(),
+        email: $("#editUserEmail").value.trim(),
+        role: $("#editUserRole").value,
+        active: $("#editUserActive").checked
+    };
+
+    if (!dados.name || !dados.email || !ROLES[dados.role]) return;
+
+    botao.disabled = true;
+    botao.textContent = "Salvando...";
+
+    try {
+        await updateDoc(doc(db, COLLECTION, uid), dados);
+
+        usuariosCache = usuariosCache.map(usuario =>
+            usuario.uid === uid ? { ...usuario, ...dados } : usuario
+        );
+
+        renderizarUsuarios();
+        fecharModal();
+
+    } catch (error) {
+        console.error("[UsersCRUD] Erro ao salvar usuário:", error);
+        alert("Não foi possível salvar as alterações.");
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "Salvar alterações";
+    }
+}
+
+async function alternarStatusUsuario(uid) {
+    const usuario = usuariosCache.find(item => item.uid === uid);
+    if (!usuario) return;
+
+    const novoStatus = usuario.active === false;
+
+    try {
+        await updateDoc(doc(db, COLLECTION, uid), {
+            active: novoStatus
+        });
+
+        usuario.active = novoStatus;
+        renderizarUsuarios();
+
+    } catch (error) {
+        console.error("[UsersCRUD] Erro ao alterar status:", error);
+        alert("Não foi possível alterar o status.");
+    }
+}
+
+/* =====================================================
+   PERMISSÕES POR CARGO
+===================================================== */
+
+async function carregarPermissoes() {
+    try {
+        const referencia = doc(db, COLLECTION, PERMISSION_DOC);
+        const snapshot = await getDoc(referencia);
+
+        if (snapshot.exists()) {
+            permissoesCache = snapshot.data().permissions || {};
+        } else {
+            permissoesCache = structuredClone(DEFAULT_PERMISSIONS);
+        }
+
+        renderizarPermissoes();
+        aplicarPermissoes();
+
+    } catch (error) {
+        console.error("[Permissions] Erro ao carregar permissões:", error);
+
+        permissoesCache = structuredClone(DEFAULT_PERMISSIONS);
+        renderizarPermissoes();
+        aplicarPermissoes();
+    }
+}
+
+function renderizarPermissoes() {
+    const lista = $("#rolePermissionsList");
+    if (!lista) return;
+
+    const chaves = Object.keys(permissoesCache);
+
+    if (!chaves.length) {
+        lista.innerHTML = `
+            <tr>
+                <td colspan="6" class="p-5 text-center text-[var(--text-secondary)]">
+                    Nenhuma área cadastrada. Adicione uma permissão acima.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    lista.innerHTML = chaves.map(chave => `
+        <tr>
+            <td class="whitespace-nowrap px-4 py-3">
+                <div class="flex items-center gap-2">
+                    <code class="text-xs text-[var(--text-primary)]">${escapar(chave)}</code>
+                    <button type="button"
+                        data-remove-permission="${escapar(chave)}"
+                        title="Remover área"
+                        class="text-red-500 hover:text-red-400">
+                        <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                    </button>
+                </div>
+            </td>
+
+            ${Object.keys(ROLES).map(role => `
+                <td class="px-4 py-3 text-center">
+                    <input
+                        type="checkbox"
+                        class="h-4 w-4 cursor-pointer accent-[var(--primary)]"
+                        data-permission-key="${escapar(chave)}"
+                        data-permission-role="${role}"
+                        ${permissoesCache[chave]?.includes(role) ? "checked" : ""}>
+                </td>
+            `).join("")}
+        </tr>
+    `).join("");
+
+    if (window.lucide) window.lucide.createIcons();
+}
+
+function adicionarPermissao() {
+    const input = $("#newPermissionKey");
+    if (!input) return;
+
+    const chave = input.value
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "");
+
+    if (!chave) return;
+
+    if (permissoesCache[chave]) {
+        mostrarFeedbackPermissao("Essa área já existe.");
+        return;
+    }
+
+    permissoesCache[chave] = [];
+    input.value = "";
+
+    renderizarPermissoes();
+    mostrarFeedbackPermissao(`Área "${chave}" adicionada. Salve para confirmar.`);
+}
+
+function removerPermissao(chave) {
+    if (!Object.prototype.hasOwnProperty.call(permissoesCache, chave)) return;
+
+    delete permissoesCache[chave];
+    renderizarPermissoes();
+    mostrarFeedbackPermissao(`Área "${chave}" removida. Salve para confirmar.`);
+}
+
+async function salvarPermissoes() {
+    const botao = $("#saveRolePermissions");
+    if (!botao) return;
+
+    const novaConfiguracao = {};
+
+    document.querySelectorAll("[data-permission-key]").forEach(input => {
+        const chave = input.dataset.permissionKey;
+        const role = input.dataset.permissionRole;
+
+        if (!novaConfiguracao[chave]) novaConfiguracao[chave] = [];
+        if (input.checked) novaConfiguracao[chave].push(role);
+    });
+
+    botao.disabled = true;
+    botao.textContent = "Salvando...";
+
+    try {
+        await setDoc(
+            doc(db, COLLECTION, PERMISSION_DOC),
+            {
+                permissions: novaConfiguracao,
+                updatedAt: serverTimestamp(),
+                updatedBy: auth.currentUser?.uid || null
+            },
+            { merge: true }
+        );
+
+        permissoesCache = novaConfiguracao;
+        aplicarPermissoes();
+        mostrarFeedbackPermissao("Permissões salvas com sucesso.");
+
+    } catch (error) {
+        console.error("[Permissions] Erro ao salvar:", error);
+        mostrarFeedbackPermissao("Erro ao salvar permissões. Verifique as regras do Firestore.");
+    } finally {
+        botao.disabled = false;
+        botao.innerHTML = `
+            <i data-lucide="save" class="mr-2 inline h-4 w-4"></i>
+            Salvar permissões
+        `;
+        if (window.lucide) window.lucide.createIcons();
+    }
+}
+
+function mostrarFeedbackPermissao(mensagem) {
+    const elemento = $("#rolePermissionsFeedback");
+    if (elemento) elemento.textContent = mensagem;
+}
+
+/* =====================================================
+   APLICAR PERMISSÕES NO HTML
+===================================================== */
+
+function aplicarPermissoes() {
+    const role = usuarioLogado?.role || "user";
+
+    document.querySelectorAll("[data-permission]").forEach(elemento => {
+        const chave = elemento.dataset.permission;
+        const cargosPermitidos = permissoesCache[chave] || [];
+
+        const permitido = cargosPermitidos.includes(role);
+
+        elemento.hidden = !permitido;
+        elemento.setAttribute("aria-hidden", String(!permitido));
+    });
+}
+
+/* =====================================================
+   CARGO DO USUÁRIO LOGADO
+===================================================== */
+
+async function carregarCargoUsuario(user) {
+    usuarioLogado = null;
+
+    if (!user) {
+        aplicarPermissoes();
+        return;
+    }
+
+    try {
+        const snapshot = await getDoc(doc(db, COLLECTION, user.uid));
+
+        if (snapshot.exists()) {
+            usuarioLogado = {
+                uid: user.uid,
+                ...snapshot.data()
+            };
+        }
+    } catch (error) {
+        console.error("[Permissions] Erro ao identificar cargo:", error);
+    }
+
+    aplicarPermissoes();
+}
+
+/* =====================================================
+   EVENTOS
+===================================================== */
+
+function registrarEventos() {
+    const lista = $("#usersList");
+
+    if (lista && !lista.dataset.eventsReady) {
+        lista.dataset.eventsReady = "true";
+
+        lista.addEventListener("click", event => {
+            const botao = event.target.closest("[data-action]");
+            if (!botao) return;
+
+            const { action, uid } = botao.dataset;
+
+            if (action === "edit") abrirModal(uid);
+            if (action === "status") alternarStatusUsuario(uid);
+        });
+    }
+
+    const formulario = $("#userEditForm");
+    if (formulario && !formulario.dataset.eventsReady) {
+        formulario.dataset.eventsReady = "true";
+        formulario.addEventListener("submit", salvarUsuario);
+    }
+
+    const fechar = $("#closeUserModal");
+    if (fechar && !fechar.dataset.eventsReady) {
+        fechar.dataset.eventsReady = "true";
+        fechar.addEventListener("click", fecharModal);
+    }
+
+    const cancelar = $("#cancelUserEdit");
+    if (cancelar && !cancelar.dataset.eventsReady) {
+        cancelar.dataset.eventsReady = "true";
+        cancelar.addEventListener("click", fecharModal);
+    }
+
+    const modal = $("#userEditModal");
+    if (modal && !modal.dataset.eventsReady) {
+        modal.dataset.eventsReady = "true";
+        modal.addEventListener("click", event => {
+            if (event.target === modal) fecharModal();
+        });
+    }
+
+    const salvar = $("#saveRolePermissions");
+    if (salvar && !salvar.dataset.eventsReady) {
+        salvar.dataset.eventsReady = "true";
+        salvar.addEventListener("click", salvarPermissoes);
+    }
+
+    const adicionar = $("#addPermissionKey");
+    if (adicionar && !adicionar.dataset.eventsReady) {
+        adicionar.dataset.eventsReady = "true";
+        adicionar.addEventListener("click", adicionarPermissao);
+    }
+
+    const input = $("#newPermissionKey");
+    if (input && !input.dataset.eventsReady) {
+        input.dataset.eventsReady = "true";
+        input.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                adicionarPermissao();
+            }
+        });
+    }
+
+    const tabelaPermissoes = $("#rolePermissionsList");
+    if (tabelaPermissoes && !tabelaPermissoes.dataset.eventsReady) {
+        tabelaPermissoes.dataset.eventsReady = "true";
+
+        tabelaPermissoes.addEventListener("click", event => {
+            const botao = event.target.closest("[data-remove-permission]");
+            if (!botao) return;
+
+            removerPermissao(botao.dataset.removePermission);
+        });
+    }
+}
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+async function inicializarUsuarios() {
+    registrarEventos();
+
+    await Promise.all([
+        carregarUsuarios(),
+        carregarPermissoes()
+    ]);
+
+    if (window.lucide) window.lucide.createIcons();
+}
+
+function observarPagina() {
+    if (observer) return;
+
+    observer = new MutationObserver(() => {
+        const paginaExiste = $("#usersList");
+
+        if (paginaExiste) {
+            registrarEventos();
+
+            if (!paginaExiste.dataset.loaded) {
+                paginaExiste.dataset.loaded = "true";
+                inicializarUsuarios();
+            }
+
+            aplicarPermissoes();
+        }
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+}
+
+onAuthStateChanged(auth, async user => {
+    await carregarCargoUsuario(user);
+});
+
+window.carregarUsuarios = carregarUsuarios;
+
+window.UsersCRUD = {
+    carregar: carregarUsuarios,
+    editar: abrirModal,
+    status: alternarStatusUsuario,
+    fechar: fecharModal,
+    carregarPermissoes,
+    aplicarPermissoes
+};
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", observarPagina, { once: true });
+} else {
+    observarPagina();
+}
+
+</script>
+  
+
+ <script type="module" src="./services/gtorrents.js"></script>
+<script
+    type="module"
+    src="https://viniciusflip.github.io/cdn/servuser.js">
+</script>
+<script>
+(async function forceUpdate() {
+    const VERSION = "2.4";
+    const KEY = "omda_version";
+
+    if (localStorage.getItem(KEY) === VERSION) return;
+
+    localStorage.setItem(KEY, VERSION);
+
+    if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(key => caches.delete(key)));
+    }
+
+    window.location.reload();
+})();
+</script>
+</body>
+
+</html>
+ 

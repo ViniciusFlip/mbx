@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5864be">
+<link rel="manifest" href="./manifest.json">
+<title>OMDA Fansubs</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;background:#171717;color:#fff;
+    font-family:Arial,sans-serif;
+    min-height:100vh;display:grid;place-items:center;
+    padding:24px
+}
+main{
+    width:100%;max-width:380px;text-align:center;
+    background:#222;border:1px solid #333;
+    padding:30px;border-radius:18px
+}
+img{width:76px;height:76px;object-fit:contain}
+h2{margin:18px 0 8px}
+p{color:#aaa;font-size:14px;line-height:1.5}
+button{
+    width:100%;padding:15px;border:0;border-radius:9px;
+    background:#5864be;color:white;font-weight:bold;
+    font-size:15px;cursor:pointer;margin-top:18px
+}
+#status{margin-top:18px;font-size:13px;color:#aaa}
+#token{width:100%;margin-top:12px;background:#171717;
+color:#aaa;border:1px solid #444;padding:10px;border-radius:7px;
+font-size:10px;word-break:break-all;display:none}
+</style>
+</head>
+
+<body>
+<main>
+    <img src="/assets/images/omda-icon-dark.png" alt="OMDA">
+    <h2>OMDA Fansubs</h2>
+    <p>Ative as notificações para receber novidades e avisos do OMDA diretamente no seu celular.</p>
+
+    <button id="activate">ATIVAR NOTIFICAÇÕES</button>
+
+    <div id="status">Aguardando ativação.</div>
+    <div id="token"></div>
+</main>
+
+<script type="module">
+import { getOMDAMessaging } from "../firebase/config.js";
+
+import {
+    getToken
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js";
+
+const VAPID_KEY = "BBB_jbkTD9EU5hdRs-Xrv3Z43c5dEt0NbsMheclyLm_E9lk6cht0tC1MCp9lFBIiImlR_9oNceV2ngizeK6bkTU";
+
+const button = document.getElementById("activate");
+const status = document.getElementById("status");
+const tokenBox = document.getElementById("token");
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js")
+        .catch(error => {
+            status.textContent = "Erro no Service Worker: " + error.message;
+        });
+}
+
+button.addEventListener("click", async () => {
+    button.disabled = true;
+    status.textContent = "Ativando notificações...";
+
+    try {
+        if (!("Notification" in window)) {
+            throw new Error("Navegador sem suporte a notificações.");
+        }
+
+        const permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            throw new Error("Permissão de notificações não concedida.");
+        }
+
+        const messaging = await getOMDAMessaging();
+
+        if (!messaging) {
+            throw new Error("Este dispositivo não suporta Firebase Messaging.");
+        }
+
+        const registration = await navigator.serviceWorker.ready;
+
+        const token = await getToken(messaging, {
+            vapidKey: VAPID_KEY,
+            serviceWorkerRegistration: registration
+        });
+
+        if (!token) {
+            throw new Error("Não foi possível gerar o token.");
+        }
+
+        tokenBox.style.display = "block";
+        tokenBox.textContent = token;
+
+        status.textContent = "Permissão ativada e dispositivo identificado!";
+        button.textContent = "NOTIFICAÇÕES ATIVADAS";
+
+    } catch (error) {
+        status.textContent = error.message;
+        button.disabled = false;
+    }
+});
+</script>
+</body>
+</html>

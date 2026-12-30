@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMDA | Painel Administrativo</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background: #111214;
+            color: #e5e7eb;
+            font-family: Arial, sans-serif;
+        }
+
+        input, select {
+            background: #202124;
+            border: 1px solid #36383d;
+            color: white;
+            border-radius: 8px;
+            padding: 10px;
+            width: 100%;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .panel {
+            background: #191a1e;
+            border: 1px solid #303238;
+            border-radius: 12px;
+        }
+
+        .btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: #5864be;
+            color: white;
+        }
+
+        .btn:hover {
+            background: #6975d0;
+        }
+
+        .btn-secondary {
+            padding: 9px 13px;
+            border-radius: 8px;
+            background: #303238;
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        td, th {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #303238;
+        }
+
+        .status-active { color: #4ade80; }
+        .status-inactive { color: #f87171; }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+<!-- LOGIN -->
+<section id="loginScreen" class="min-h-screen flex items-center justify-center p-5">
+    <div class="panel w-full max-w-md p-8">
+
+        <div class="text-center mb-8">
+            <div class="text-3xl font-bold tracking-widest">OMDA</div>
+            <p class="text-gray-400 text-sm mt-2">Painel administrativo externo</p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+            <div>
+                <label class="text-sm text-gray-400">E-mail</label>
+                <input id="loginEmail" type="email" required>
+            </div>
+
+            <div>
+                <label class="text-sm text-gray-400">Senha</label>
+                <input id="loginPassword" type="password" required>
+            </div>
+
+            <button class="btn w-full" type="submit">
+                Entrar
+            </button>
+
+            <p id="loginMessage" class="text-sm text-red-400"></p>
+        </form>
+    </div>
+</section>
+
+<!-- PAINEL -->
+<section id="adminScreen" class="hidden">
+
+    <header class="border-b border-gray-800 p-5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center gap-4">
+            <div>
+                <h1 class="text-xl font-bold">OMDA / ADMIN</h1>
+                <p class="text-xs text-gray-400">Gerenciamento de usuários e permissões</p>
+            </div>
+
+            <button id="logoutButton" class="btn-secondary">
+                Sair
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-5 space-y-6">
+
+        <div class="flex justify-between items-center">
+            <div>
+                <h2 class="text-xl font-semibold">Usuários</h2>
+                <p class="text-sm text-gray-400">Cadastro e controle de acesso</p>
+            </div>
+
+            <button id="reloadUsers" class="btn-secondary">
+                Atualizar
+            </button>
+        </div>
+
+        <!-- PERMISSÕES -->
+        <section class="panel p-5 space-y-4">
+
+            <div>
+                <h2 class="font-semibold text-lg">Permissões por função</h2>
+                <p class="text-sm text-gray-400">
+                    Defina quais funções podem acessar a área de desenvolvedor.
+                </p>
+            </div>
+
+            <div id="permissionRoles" class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <p class="text-sm text-gray-500">Carregando permissões...</p>
+            </div>
+
+            <button id="savePermissions" class="btn">
+                Salvar permissões
+            </button>
+
+            <p id="permissionMessage" class="text-sm"></p>
+        </section>
+
+        <!-- TABELA -->
+        <section class="panel overflow-hidden">
+
+            <div class="p-5 border-b border-gray-800">
+                <h2 class="font-semibold">Lista de usuários</h2>
+                <p id="userCount" class="text-xs text-gray-400 mt-1">0 usuários</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="bg-gray-900 text-gray-400">
+                        <tr>
+                            <th>Usuário</th>
+                            <th>E-mail</th>
+                            <th>Função</th>
+                            <th>Downloads</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersList">
+                        <tr>
+                            <td colspan="6" class="text-center text-gray-500">
+                                Aguardando...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p id="globalMessage" class="text-sm"></p>
+
+    </main>
+</section>
+
+<!-- MODAL -->
+<div id="editModal" class="hidden fixed inset-0 bg-black/80 z-50 items-center justify-center p-4">
+
+    <div class="panel w-full max-w-lg p-6 space-y-4">
+
+        <div class="flex justify-between items-center">
+            <h2 class="text-lg font-semibold">Editar usuário</h2>
+            <button id="closeModal" class="text-gray-400 text-xl">×</button>
+        </div>
+
+        <input id="editUid" type="hidden">
+
+        <div>
+            <label class="text-sm text-gray-400">Nome</label>
+            <input id="editName">
+        </div>
+
+        <div>
+            <label class="text-sm text-gray-400">E-mail (cadastro)</label>
+            <input id="editEmail" type="email">
+        </div>
+
+        <div>
+            <label class="text-sm text-gray-400">Função</label>
+            <select id="editRole">
+                <option value="user">user</option>
+                <option value="uploader">uploader</option>
+                <option value="tester">tester</option>
+                <option value="admin">admin</option>
+                <option value="sysops">sysops</option>
+            </select>
+        </div>
+
+        <label class="flex items-center gap-3">
+            <input id="editActive" type="checkbox" class="w-4">
+            Usuário ativo
+        </label>
+
+        <div class="flex justify-end gap-3 pt-3">
+            <button id="cancelEdit" class="btn-secondary">Cancelar</button>
+            <button id="saveEdit" class="btn">Salvar</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- FIREBASE E APLICAÇÃO -->
+<script type="module">
+
+import { initializeApp, getApps } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    doc,
+    getDoc,
+    getDocs,
+    updateDoc,
+    setDoc,
+    serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =========================================
+   FIREBASE
+========================================= */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCUdvLKNzNyqhRuPGl3OW16QDK4G8j2-A",
+    authDomain: "engineomda.firebaseapp.com",
+    projectId: "engineomda",
+    storageBucket: "engineomda.firebasestorage.app",
+    messagingSenderId: "151196305319",
+    appId: "1:151196305319:web:f146670c5edc4cd0339882"
+};
+
+const app = getApps().find(
+    item => item.options.projectId === firebaseConfig.projectId
+) || initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* =========================================
+   CONFIGURAÇÕES
+========================================= */
+
+const USERS = "users";
+const PERMISSION_ID = "role_permissions"; 
+
+const ROLES = [
+    "user",
+    "uploader",
+    "tester",
+    "admin",
+    "sysops"
+];
+
+const DEFAULT_PERMISSIONS = {
+    developer: ["tester"]
+};
+
+let currentUser = null;
+let currentUserData = null;
+let permissions = { ...DEFAULT_PERMISSIONS };
+let editingUid = null;
+
+/* =========================================
+   ELEMENTOS
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+function message(id, text, error = false) {
+    $(id).textContent = text;
+    $(id).className = error
+        ? "text-sm text-red-400"
+        : "text-sm text-green-400";
+}
+
+function escapeHTML(value = "") {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function isAdmin() {
+    return ["admin", "sysops"].includes(currentUserData?.role);
+}
+
+/* =========================================
+   LOGIN
+========================================= */
+
+$("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    message("loginMessage", "Entrando...");
+
+    try {
+        await signInWithEmailAndPassword(
+            auth,
+            $("loginEmail").value.trim(),
+            $("loginPassword").value
+        );
+
+    } catch (error) {
+        console.error(error);
+        message("loginMessage", "Falha no login: " + error.message, true);
+    }
+});
+
+$("logoutButton").addEventListener("click", () => signOut(auth));
+
+/* =========================================
+   AUTENTICAÇÃO E AUTORIZAÇÃO
+========================================= */
+
+onAuthStateChanged(auth, async user => {
+
+    currentUser = user;
+
+    if (!user) {
+        currentUserData = null;
+        $("loginScreen").classList.remove("hidden");
+        $("adminScreen").classList.add("hidden");
+        return;
+    }
+
+    try {
+        const userSnapshot = await getDoc(
+            doc(db, USERS, user.uid)
+        );
+
+        if (!userSnapshot.exists()) {
+            throw new Error("Perfil não encontrado no Firestore.");
+        }
+
+        currentUserData = userSnapshot.data();
+
+        if (
+            !["admin", "sysops"].includes(currentUserData.role) ||
+            currentUserData.active !== true
+        ) {
+            throw new Error("Acesso não autorizado.");
+        }
+
+        $("loginScreen").classList.add("hidden");
+        $("adminScreen").classList.remove("hidden");
+
+        await Promise.all([
+            loadUsers(),
+            loadPermissions()
+        ]);
+
+    } catch (error) {
+        console.error(error);
+
+        $("loginScreen").classList.remove("hidden");
+        $("adminScreen").classList.add("hidden");
+
+        $("loginMessage").textContent = error.message;
+
+        await signOut(auth);
+    }
+});
+
+/* =========================================
+   CARREGAR USUÁRIOS
+========================================= */
+
+async function loadUsers() {
+
+    if (!isAdmin()) return;
+
+    const tbody = $("usersList");
+
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="6" class="text-center text-gray-500">
+                Carregando usuários...
+            </td>
+        </tr>
+    `;
+
+    try {
+        const snapshot = await getDocs(collection(db, USERS));
+
+        tbody.innerHTML = "";
+
+        let count = 0;
+
+        snapshot.forEach(userDoc => {
+
+            if (userDoc.id === PERMISSION_ID) return;
+
+            count++;
+
+            const user = userDoc.data();
+            const uid = userDoc.id;
+            const active = user.active === true;
+
+            tbody.insertAdjacentHTML("beforeend", `
+                <tr>
+                    <td>${escapeHTML(user.name || "Sem nome")}</td>
+                    <td>${escapeHTML(user.email || "-")}</td>
+                    <td>${escapeHTML(user.role || "user")}</td>
+                    <td>${Number(user.downloads || 0)}</td>
+
+                    <td class="${active ? "status-active" : "status-inactive"}">
+                        ${active ? "Ativo" : "Inativo"}
+                    </td>
+
+                    <td class="whitespace-nowrap">
+                        <button
+                            class="text-blue-400 mr-3"
+                            data-edit="${escapeHTML(uid)}">
+                            Editar
+                        </button>
+
+                        <button
+                            class="${active ? "text-red-400" : "text-green-400"}"
+                            data-toggle="${escapeHTML(uid)}"
+                            data-active="${active}">
+                            ${active ? "Desativar" : "Ativar"}
+                        </button>
+                    </td>
+                </tr>
+            `);
+        });
+
+        $("userCount").textContent = `${count} usuários`;
+
+        if (!count) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center text-gray-500">
+                        Nenhum usuário encontrado.
+                    </td>
+                </tr>
+            `;
+        }
+
+    } catch (error) {
+        console.error(error);
+        message("globalMessage", "Erro ao carregar usuários.", true);
+    }
+}
+
+/* =========================================
+   EDITAR USUÁRIO
+========================================= */
+
+async function editUser(uid) {
+
+    try {
+        const snapshot = await getDoc(doc(db, USERS, uid));
+
+        if (!snapshot.exists()) return;
+
+        const user = snapshot.data();
+
+        editingUid = uid;
+
+        $("editUid").value = uid;
+        $("editName").value = user.name || "";
+        $("editEmail").value = user.email || "";
+        $("editRole").value = user.role || "user";
+        $("editActive").checked = user.active === true;
+
+        $("editModal").classList.remove("hidden");
+        $("editModal").classList.add("flex");
+
+    } catch (error) {
+        console.error(error);
+        message("globalMessage", "Erro ao abrir usuário.", true);
+    }
+}
+
+function closeModal() {
+    $("editModal").classList.add("hidden");
+    $("editModal").classList.remove("flex");
+    editingUid = null;
+}
+
+$("closeModal").addEventListener("click", closeModal);
+$("cancelEdit").addEventListener("click", closeModal);
+
+/* =========================================
+   SALVAR USUÁRIO
+========================================= */
+
+$("saveEdit").addEventListener("click", async () => {
+
+    if (!isAdmin() || !editingUid) return;
+
+    const name = $("editName").value.trim();
+    const email = $("editEmail").value.trim();
+    const role = $("editRole").value;
+    const active = $("editActive").checked;
+
+    if (!name || !email || !ROLES.includes(role)) {
+        message("globalMessage", "Preencha os campos corretamente.", true);
+        return;
+    }
+
+    try {
+        await updateDoc(doc(db, USERS, editingUid), {
+            name,
+            email,
+            role,
+            active
+        });
+
+        closeModal();
+        await loadUsers();
+
+        message("globalMessage", "Usuário atualizado.");
+
+    } catch (error) {
+        console.error(error);
+        message("globalMessage", "Erro ao atualizar usuário.", true);
+    }
+});
+
+/* =========================================
+   ATIVAR / DESATIVAR
+========================================= */
+
+$("usersList").addEventListener("click", async event => {
+
+    const editButton = event.target.closest("[data-edit]");
+
+    if (editButton) {
+        await editUser(editButton.dataset.edit);
+        return;
+    }
+
+    const toggleButton = event.target.closest("[data-toggle]");
+
+    if (!toggleButton || !isAdmin()) return;
+
+    const uid = toggleButton.dataset.toggle;
+    const active = toggleButton.dataset.active === "true";
+
+    try {
+        await updateDoc(doc(db, USERS, uid), {
+            active: !active
+        });
+
+        await loadUsers();
+
+    } catch (error) {
+        console.error(error);
+        message("globalMessage", "Erro ao alterar status.", true);
+    }
+});
+
+/* =========================================
+   CARREGAR PERMISSÕES
+========================================= */
+
+async function loadPermissions() {
+
+    try {
+        const snapshot = await getDoc(
+            doc(db, USERS, PERMISSION_ID)
+        );
+
+        permissions = {
+            ...DEFAULT_PERMISSIONS,
+            ...(snapshot.exists()
+                ? snapshot.data().permissions || {}
+                : {})
+        };
+
+        renderPermissions();
+
+    } catch (error) {
+        console.error(error);
+        message("permissionMessage", "Erro ao carregar permissões.", true);
+    }
+}
+
+/* =========================================
+   RENDERIZAR PERMISSÕES
+========================================= */
+
+function renderPermissions() {
+
+    $("permissionRoles").innerHTML = ROLES.map(role => {
+
+        const checked = permissions.developer?.includes(role);
+
+        return `
+            <label class="flex items-center gap-2 text-sm">
+                <input
+                    type="checkbox"
+                    class="w-4"
+                    value="${role}"
+                    data-permission-role
+                    ${checked ? "checked" : ""}
+                >
+                ${role}
+            </label>
+        `;
+
+    }).join("");
+}
+
+/* =========================================
+   SALVAR PERMISSÕES
+========================================= */
+
+$("savePermissions").addEventListener("click", async () => {
+
+    if (!isAdmin()) return;
+
+    const developerRoles = [
+        ...document.querySelectorAll("[data-permission-role]:checked")
+    ].map(input => input.value);
+
+    try {
+        await setDoc(
+            doc(db, USERS, PERMISSION_ID),
+            {
+                permissions: {
+                    ...permissions,
+                    developer: developerRoles
+                },
+                updatedAt: serverTimestamp(),
+                updatedBy: currentUser.uid
+            },
+            { merge: true }
+        );
+
+        permissions.developer = developerRoles;
+
+        message("permissionMessage", "Permissões salvas.");
+
+    } catch (error) {
+        console.error(error);
+        message("permissionMessage", "Erro ao salvar permissões.", true);
+    }
+});
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+$("reloadUsers").addEventListener("click", loadUsers);
+
+console.log("[OMDA] Painel administrativo carregado.");
+
+</script>
+
+</body>
+</html>
